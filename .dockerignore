@@ -1,0 +1,10 @@
+.git
+.gitignore
+bazel-*
+build-*
+test-build-*
+external-*
+typesense-data
+*.tar.gz
+*.md5.txt
+.DS_Store

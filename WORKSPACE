@@ -207,6 +207,10 @@ http_archive(
 new_git_repository(
     name = "rocksdb",
     build_file = "//bazel:rocksdb.BUILD",
+    patches = [
+        "//bazel:rocksdb-cstdint.patch",
+        "//bazel:rocksdb-blob-file-meta-cstdint.patch",
+    ],
     remote = "https://github.com/facebook/rocksdb.git",
     tag = "v7.8.3",
 )
@@ -298,9 +302,9 @@ new_git_repository(
 http_archive(
     name = "iconv",
     build_file = "//bazel:iconv.BUILD",
-    sha256 = "8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313",
-    strip_prefix = "libiconv-1.17",
-    urls = ["https://dl.typesense.org/deps/libiconv-1.17.tar.gz"],
+    sha256 = "3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8",
+    strip_prefix = "libiconv-1.18",
+    urls = ["https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz"],
 )
 
 http_file(
@@ -341,7 +345,7 @@ register_detected_cuda_toolchains()
 new_git_repository(
     name= "snowball",
     build_file = "//bazel:snowball.BUILD",
-    branch = "master",
+    commit = "bf4b7859dc019c4a36350601af56aa40133b31cb",
     remote = "https://github.com/snowballstem/snowball.git"
 )
 

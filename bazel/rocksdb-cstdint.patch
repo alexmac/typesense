@@ -1,0 +1,7 @@
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -49,1 +49,3 @@
+-if(POLICY CMP0042)
++set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -include cstdint")
++
++if(POLICY CMP0042)

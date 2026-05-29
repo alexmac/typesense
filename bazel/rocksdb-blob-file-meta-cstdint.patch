@@ -1,0 +1,6 @@
+--- db/blob/blob_file_meta.h
++++ db/blob/blob_file_meta.h
+@@ -8,1 +8,2 @@
+-#include <cassert>
++#include <cassert>
++#include <cstdint>

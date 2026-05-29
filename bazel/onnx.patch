@@ -14,6 +14,15 @@ index 88b46890b7..d090499971 100644
 
 --- cmake/CMakeLists.txt
 +++ cmake/CMakeLists.txt
+@@ -789,7 +789,7 @@ function(onnxruntime_set_compile_flags target_name)
+     if (onnxruntime_ENABLE_ATEN)
+       target_compile_definitions(${target_name} PRIVATE ENABLE_ATEN)
+     endif()
+-    set_target_properties(${target_name} PROPERTIES COMPILE_WARNING_AS_ERROR ON)
++    set_target_properties(${target_name} PROPERTIES COMPILE_WARNING_AS_ERROR OFF)
+     if (onnxruntime_USE_CUDA)
+       # Suppress a "conversion_function_not_usable" warning in gsl/span
+       target_compile_options(${target_name} PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:SHELL:--diag-suppress 554>")
 @@ -1268,6 +1268,7 @@ if (onnxruntime_USE_CUDA)
        set(CMAKE_CUDA_FLAGS "${CMAKE_CUDA_FLAGS} -gencode=arch=compute_53,code=sm_53") # TX1, Nano
        set(CMAKE_CUDA_FLAGS "${CMAKE_CUDA_FLAGS} -gencode=arch=compute_62,code=sm_62") # TX2
@@ -50,4 +59,3 @@ index 8e4217162b..bb63b7d9c5 100644
  	path = cmake/external/onnxruntime-extensions
  	url = https://github.com/microsoft/onnxruntime-extensions.git
 +	branch = rel-0.7
-
